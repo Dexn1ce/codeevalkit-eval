@@ -1,0 +1,53 @@
+{
+  "task_id": "moving_average",
+  "title": "Simple moving average",
+  "prompt": "Implement moving_average(values, window). Return averages for every complete rolling window. A non-positive window must raise ValueError. If window exceeds the number of values, return an empty list.",
+  "function_name": "moving_average",
+  "required_parameters": ["values", "window"],
+  "forbidden_imports": ["pandas", "numpy"],
+  "forbidden_calls": ["eval", "exec"],
+  "cases": [
+    {
+      "case_id": "two_point_window",
+      "kind": "standard",
+      "description": "Calculate two rolling averages from three values.",
+      "args": {"values": [10, 20, 30], "window": 2},
+      "expected": [15.0, 25.0]
+    },
+    {
+      "case_id": "window_one",
+      "kind": "standard",
+      "description": "A window of one returns the original values as floats.",
+      "args": {"values": [4, 6, 8], "window": 1},
+      "expected": [4.0, 6.0, 8.0]
+    },
+    {
+      "case_id": "window_equals_length",
+      "kind": "edge",
+      "description": "A window equal to the input length returns one average.",
+      "args": {"values": [3, 6, 9], "window": 3},
+      "expected": [6.0]
+    },
+    {
+      "case_id": "window_larger_than_data",
+      "kind": "edge",
+      "description": "A window larger than the data returns an empty list.",
+      "args": {"values": [3, 6], "window": 3},
+      "expected": []
+    },
+    {
+      "case_id": "zero_window_rejected",
+      "kind": "edge",
+      "description": "A zero window is invalid.",
+      "args": {"values": [1, 2], "window": 0},
+      "expected_error": "ValueError"
+    },
+    {
+      "case_id": "negative_window_rejected",
+      "kind": "edge",
+      "description": "A negative window is invalid.",
+      "args": {"values": [1, 2], "window": -1},
+      "expected_error": "ValueError"
+    }
+  ]
+}

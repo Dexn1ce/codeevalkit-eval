@@ -1,0 +1,992 @@
+{
+  "project": "CodeEvalKit",
+  "schema_version": "1.0",
+  "runner": "local",
+  "timeout_seconds": 2.0,
+  "scoring_weights": {
+    "correctness": 0.65,
+    "robustness": 0.15,
+    "instruction_adherence": 0.15,
+    "code_quality": 0.05
+  },
+  "metric_definitions": {
+    "correctness_score": "Percentage of standard (non-edge) test cases passed.",
+    "robustness_score": "Percentage of edge-case tests passed.",
+    "instruction_adherence_score": "Percentage of static checks passed for required function, required parameters, valid syntax, and restricted imports/calls.",
+    "code_quality_score": "Percentage of lightweight AST hygiene checks passed: function docstring, no bare except, and no mutable default arguments.",
+    "overall_score": "Weighted score: correctness 65%, robustness 15%, instruction adherence 15%, code quality 5%. Human review scores are reported separately and are not included."
+  },
+  "candidate_summaries": [
+    {
+      "candidate": "candidate_alpha",
+      "total_cases": 12,
+      "passed_cases": 12,
+      "failed_cases": 0,
+      "standard_total": 4,
+      "standard_passed": 4,
+      "edge_total": 8,
+      "edge_passed": 8,
+      "correctness_score": 100.0,
+      "robustness_score": 100.0,
+      "instruction_adherence_score": 100.0,
+      "code_quality_score": 100.0,
+      "overall_score": 100.0,
+      "human_review": null
+    },
+    {
+      "candidate": "candidate_gamma",
+      "total_cases": 12,
+      "passed_cases": 9,
+      "failed_cases": 3,
+      "standard_total": 4,
+      "standard_passed": 4,
+      "edge_total": 8,
+      "edge_passed": 5,
+      "correctness_score": 100.0,
+      "robustness_score": 62.5,
+      "instruction_adherence_score": 100.0,
+      "code_quality_score": 100.0,
+      "overall_score": 94.38,
+      "human_review": null
+    },
+    {
+      "candidate": "candidate_beta",
+      "total_cases": 12,
+      "passed_cases": 6,
+      "failed_cases": 6,
+      "standard_total": 4,
+      "standard_passed": 2,
+      "edge_total": 8,
+      "edge_passed": 4,
+      "correctness_score": 50.0,
+      "robustness_score": 50.0,
+      "instruction_adherence_score": 100.0,
+      "code_quality_score": 66.67,
+      "overall_score": 58.33,
+      "human_review": null
+    }
+  ],
+  "task_results": [
+    {
+      "candidate": "candidate_alpha",
+      "task_id": "aggregate_by_category",
+      "cases": [
+        {
+          "candidate": "candidate_alpha",
+          "task_id": "aggregate_by_category",
+          "case_id": "multiple_categories",
+          "kind": "standard",
+          "passed": true,
+          "expected": {
+            "food": 12.0,
+            "transit": 5.0
+          },
+          "actual": {
+            "food": 12.0,
+            "transit": 5.0
+          },
+          "failure_category": null,
+          "error_type": null,
+          "error_message": null,
+          "duration_ms": 0.664
+        },
+        {
+          "candidate": "candidate_alpha",
+          "task_id": "aggregate_by_category",
+          "case_id": "repeated_category",
+          "kind": "standard",
+          "passed": true,
+          "expected": {
+            "food": 11.0
+          },
+          "actual": {
+            "food": 11.0
+          },
+          "failure_category": null,
+          "error_type": null,
+          "error_message": null,
+          "duration_ms": 0.355
+        },
+        {
+          "candidate": "candidate_alpha",
+          "task_id": "aggregate_by_category",
+          "case_id": "empty_records",
+          "kind": "edge",
+          "passed": true,
+          "expected": {},
+          "actual": {},
+          "failure_category": null,
+          "error_type": null,
+          "error_message": null,
+          "duration_ms": 0.365
+        },
+        {
+          "candidate": "candidate_alpha",
+          "task_id": "aggregate_by_category",
+          "case_id": "negative_refund_included",
+          "kind": "edge",
+          "passed": true,
+          "expected": {
+            "food": 15.0
+          },
+          "actual": {
+            "food": 15.0
+          },
+          "failure_category": null,
+          "error_type": null,
+          "error_message": null,
+          "duration_ms": 0.354
+        },
+        {
+          "candidate": "candidate_alpha",
+          "task_id": "aggregate_by_category",
+          "case_id": "invalid_amount_rejected",
+          "kind": "edge",
+          "passed": true,
+          "expected": {
+            "error": "ValueError"
+          },
+          "actual": null,
+          "failure_category": null,
+          "error_type": "ValueError",
+          "error_message": "amount must be numeric",
+          "duration_ms": 0.51
+        },
+        {
+          "candidate": "candidate_alpha",
+          "task_id": "aggregate_by_category",
+          "case_id": "missing_amount_rejected",
+          "kind": "edge",
+          "passed": true,
+          "expected": {
+            "error": "ValueError"
+          },
+          "actual": null,
+          "failure_category": null,
+          "error_type": "ValueError",
+          "error_message": "each record requires category and amount",
+          "duration_ms": 0.376
+        }
+      ],
+      "static_checks": [
+        {
+          "name": "valid_python_syntax",
+          "passed": true,
+          "details": "Python source parses successfully",
+          "category": "instruction"
+        },
+        {
+          "name": "required_function",
+          "passed": true,
+          "details": "Function 'aggregate_by_category' is present",
+          "category": "instruction"
+        },
+        {
+          "name": "required_parameters",
+          "passed": true,
+          "details": "All required parameters are present",
+          "category": "instruction"
+        },
+        {
+          "name": "function_docstring",
+          "passed": true,
+          "details": "Function has a docstring",
+          "category": "quality"
+        },
+        {
+          "name": "restricted_imports",
+          "passed": true,
+          "details": "No restricted imports found",
+          "category": "instruction"
+        },
+        {
+          "name": "restricted_calls",
+          "passed": true,
+          "details": "No restricted calls found",
+          "category": "instruction"
+        },
+        {
+          "name": "no_bare_except",
+          "passed": true,
+          "details": "No bare except clauses",
+          "category": "quality"
+        },
+        {
+          "name": "no_mutable_defaults",
+          "passed": true,
+          "details": "No mutable default arguments",
+          "category": "quality"
+        }
+      ]
+    },
+    {
+      "candidate": "candidate_alpha",
+      "task_id": "moving_average",
+      "cases": [
+        {
+          "candidate": "candidate_alpha",
+          "task_id": "moving_average",
+          "case_id": "two_point_window",
+          "kind": "standard",
+          "passed": true,
+          "expected": [
+            15.0,
+            25.0
+          ],
+          "actual": [
+            15.0,
+            25.0
+          ],
+          "failure_category": null,
+          "error_type": null,
+          "error_message": null,
+          "duration_ms": 1.115
+        },
+        {
+          "candidate": "candidate_alpha",
+          "task_id": "moving_average",
+          "case_id": "window_one",
+          "kind": "standard",
+          "passed": true,
+          "expected": [
+            4.0,
+            6.0,
+            8.0
+          ],
+          "actual": [
+            4.0,
+            6.0,
+            8.0
+          ],
+          "failure_category": null,
+          "error_type": null,
+          "error_message": null,
+          "duration_ms": 0.481
+        },
+        {
+          "candidate": "candidate_alpha",
+          "task_id": "moving_average",
+          "case_id": "window_equals_length",
+          "kind": "edge",
+          "passed": true,
+          "expected": [
+            6.0
+          ],
+          "actual": [
+            6.0
+          ],
+          "failure_category": null,
+          "error_type": null,
+          "error_message": null,
+          "duration_ms": 0.735
+        },
+        {
+          "candidate": "candidate_alpha",
+          "task_id": "moving_average",
+          "case_id": "window_larger_than_data",
+          "kind": "edge",
+          "passed": true,
+          "expected": [],
+          "actual": [],
+          "failure_category": null,
+          "error_type": null,
+          "error_message": null,
+          "duration_ms": 0.56
+        },
+        {
+          "candidate": "candidate_alpha",
+          "task_id": "moving_average",
+          "case_id": "zero_window_rejected",
+          "kind": "edge",
+          "passed": true,
+          "expected": {
+            "error": "ValueError"
+          },
+          "actual": null,
+          "failure_category": null,
+          "error_type": "ValueError",
+          "error_message": "window must be a positive integer",
+          "duration_ms": 0.287
+        },
+        {
+          "candidate": "candidate_alpha",
+          "task_id": "moving_average",
+          "case_id": "negative_window_rejected",
+          "kind": "edge",
+          "passed": true,
+          "expected": {
+            "error": "ValueError"
+          },
+          "actual": null,
+          "failure_category": null,
+          "error_type": "ValueError",
+          "error_message": "window must be a positive integer",
+          "duration_ms": 0.334
+        }
+      ],
+      "static_checks": [
+        {
+          "name": "valid_python_syntax",
+          "passed": true,
+          "details": "Python source parses successfully",
+          "category": "instruction"
+        },
+        {
+          "name": "required_function",
+          "passed": true,
+          "details": "Function 'moving_average' is present",
+          "category": "instruction"
+        },
+        {
+          "name": "required_parameters",
+          "passed": true,
+          "details": "All required parameters are present",
+          "category": "instruction"
+        },
+        {
+          "name": "function_docstring",
+          "passed": true,
+          "details": "Function has a docstring",
+          "category": "quality"
+        },
+        {
+          "name": "restricted_imports",
+          "passed": true,
+          "details": "No restricted imports found",
+          "category": "instruction"
+        },
+        {
+          "name": "restricted_calls",
+          "passed": true,
+          "details": "No restricted calls found",
+          "category": "instruction"
+        },
+        {
+          "name": "no_bare_except",
+          "passed": true,
+          "details": "No bare except clauses",
+          "category": "quality"
+        },
+        {
+          "name": "no_mutable_defaults",
+          "passed": true,
+          "details": "No mutable default arguments",
+          "category": "quality"
+        }
+      ]
+    },
+    {
+      "candidate": "candidate_beta",
+      "task_id": "aggregate_by_category",
+      "cases": [
+        {
+          "candidate": "candidate_beta",
+          "task_id": "aggregate_by_category",
+          "case_id": "multiple_categories",
+          "kind": "standard",
+          "passed": true,
+          "expected": {
+            "food": 12.0,
+            "transit": 5.0
+          },
+          "actual": {
+            "food": 12.0,
+            "transit": 5.0
+          },
+          "failure_category": null,
+          "error_type": null,
+          "error_message": null,
+          "duration_ms": 0.436
+        },
+        {
+          "candidate": "candidate_beta",
+          "task_id": "aggregate_by_category",
+          "case_id": "repeated_category",
+          "kind": "standard",
+          "passed": true,
+          "expected": {
+            "food": 11.0
+          },
+          "actual": {
+            "food": 11.0
+          },
+          "failure_category": null,
+          "error_type": null,
+          "error_message": null,
+          "duration_ms": 0.272
+        },
+        {
+          "candidate": "candidate_beta",
+          "task_id": "aggregate_by_category",
+          "case_id": "empty_records",
+          "kind": "edge",
+          "passed": true,
+          "expected": {},
+          "actual": {},
+          "failure_category": null,
+          "error_type": null,
+          "error_message": null,
+          "duration_ms": 0.28
+        },
+        {
+          "candidate": "candidate_beta",
+          "task_id": "aggregate_by_category",
+          "case_id": "negative_refund_included",
+          "kind": "edge",
+          "passed": false,
+          "expected": {
+            "food": 15.0
+          },
+          "actual": {
+            "food": 20.0
+          },
+          "failure_category": "OUTPUT_MISMATCH",
+          "error_type": null,
+          "error_message": null,
+          "duration_ms": 0.205
+        },
+        {
+          "candidate": "candidate_beta",
+          "task_id": "aggregate_by_category",
+          "case_id": "invalid_amount_rejected",
+          "kind": "edge",
+          "passed": false,
+          "expected": {
+            "error": "ValueError"
+          },
+          "actual": null,
+          "failure_category": "UNEXPECTED_EXCEPTION",
+          "error_type": "TypeError",
+          "error_message": "'>' not supported between instances of 'str' and 'int'",
+          "duration_ms": 2.38
+        },
+        {
+          "candidate": "candidate_beta",
+          "task_id": "aggregate_by_category",
+          "case_id": "missing_amount_rejected",
+          "kind": "edge",
+          "passed": false,
+          "expected": {
+            "error": "ValueError"
+          },
+          "actual": null,
+          "failure_category": "UNEXPECTED_EXCEPTION",
+          "error_type": "TypeError",
+          "error_message": "'>' not supported between instances of 'NoneType' and 'int'",
+          "duration_ms": 0.284
+        }
+      ],
+      "static_checks": [
+        {
+          "name": "valid_python_syntax",
+          "passed": true,
+          "details": "Python source parses successfully",
+          "category": "instruction"
+        },
+        {
+          "name": "required_function",
+          "passed": true,
+          "details": "Function 'aggregate_by_category' is present",
+          "category": "instruction"
+        },
+        {
+          "name": "required_parameters",
+          "passed": true,
+          "details": "All required parameters are present",
+          "category": "instruction"
+        },
+        {
+          "name": "function_docstring",
+          "passed": false,
+          "details": "Function docstring is missing",
+          "category": "quality"
+        },
+        {
+          "name": "restricted_imports",
+          "passed": true,
+          "details": "No restricted imports found",
+          "category": "instruction"
+        },
+        {
+          "name": "restricted_calls",
+          "passed": true,
+          "details": "No restricted calls found",
+          "category": "instruction"
+        },
+        {
+          "name": "no_bare_except",
+          "passed": true,
+          "details": "No bare except clauses",
+          "category": "quality"
+        },
+        {
+          "name": "no_mutable_defaults",
+          "passed": true,
+          "details": "No mutable default arguments",
+          "category": "quality"
+        }
+      ]
+    },
+    {
+      "candidate": "candidate_beta",
+      "task_id": "moving_average",
+      "cases": [
+        {
+          "candidate": "candidate_beta",
+          "task_id": "moving_average",
+          "case_id": "two_point_window",
+          "kind": "standard",
+          "passed": false,
+          "expected": [
+            15.0,
+            25.0
+          ],
+          "actual": [
+            15.0
+          ],
+          "failure_category": "OUTPUT_MISMATCH",
+          "error_type": null,
+          "error_message": null,
+          "duration_ms": 0.359
+        },
+        {
+          "candidate": "candidate_beta",
+          "task_id": "moving_average",
+          "case_id": "window_one",
+          "kind": "standard",
+          "passed": false,
+          "expected": [
+            4.0,
+            6.0,
+            8.0
+          ],
+          "actual": [
+            4.0,
+            6.0
+          ],
+          "failure_category": "OUTPUT_MISMATCH",
+          "error_type": null,
+          "error_message": null,
+          "duration_ms": 0.304
+        },
+        {
+          "candidate": "candidate_beta",
+          "task_id": "moving_average",
+          "case_id": "window_equals_length",
+          "kind": "edge",
+          "passed": false,
+          "expected": [
+            6.0
+          ],
+          "actual": [],
+          "failure_category": "OUTPUT_MISMATCH",
+          "error_type": null,
+          "error_message": null,
+          "duration_ms": 0.23
+        },
+        {
+          "candidate": "candidate_beta",
+          "task_id": "moving_average",
+          "case_id": "window_larger_than_data",
+          "kind": "edge",
+          "passed": true,
+          "expected": [],
+          "actual": [],
+          "failure_category": null,
+          "error_type": null,
+          "error_message": null,
+          "duration_ms": 0.209
+        },
+        {
+          "candidate": "candidate_beta",
+          "task_id": "moving_average",
+          "case_id": "zero_window_rejected",
+          "kind": "edge",
+          "passed": true,
+          "expected": {
+            "error": "ValueError"
+          },
+          "actual": null,
+          "failure_category": null,
+          "error_type": "ValueError",
+          "error_message": "window must be positive",
+          "duration_ms": 0.792
+        },
+        {
+          "candidate": "candidate_beta",
+          "task_id": "moving_average",
+          "case_id": "negative_window_rejected",
+          "kind": "edge",
+          "passed": true,
+          "expected": {
+            "error": "ValueError"
+          },
+          "actual": null,
+          "failure_category": null,
+          "error_type": "ValueError",
+          "error_message": "window must be positive",
+          "duration_ms": 0.242
+        }
+      ],
+      "static_checks": [
+        {
+          "name": "valid_python_syntax",
+          "passed": true,
+          "details": "Python source parses successfully",
+          "category": "instruction"
+        },
+        {
+          "name": "required_function",
+          "passed": true,
+          "details": "Function 'moving_average' is present",
+          "category": "instruction"
+        },
+        {
+          "name": "required_parameters",
+          "passed": true,
+          "details": "All required parameters are present",
+          "category": "instruction"
+        },
+        {
+          "name": "function_docstring",
+          "passed": false,
+          "details": "Function docstring is missing",
+          "category": "quality"
+        },
+        {
+          "name": "restricted_imports",
+          "passed": true,
+          "details": "No restricted imports found",
+          "category": "instruction"
+        },
+        {
+          "name": "restricted_calls",
+          "passed": true,
+          "details": "No restricted calls found",
+          "category": "instruction"
+        },
+        {
+          "name": "no_bare_except",
+          "passed": true,
+          "details": "No bare except clauses",
+          "category": "quality"
+        },
+        {
+          "name": "no_mutable_defaults",
+          "passed": true,
+          "details": "No mutable default arguments",
+          "category": "quality"
+        }
+      ]
+    },
+    {
+      "candidate": "candidate_gamma",
+      "task_id": "aggregate_by_category",
+      "cases": [
+        {
+          "candidate": "candidate_gamma",
+          "task_id": "aggregate_by_category",
+          "case_id": "multiple_categories",
+          "kind": "standard",
+          "passed": true,
+          "expected": {
+            "food": 12.0,
+            "transit": 5.0
+          },
+          "actual": {
+            "food": 12.0,
+            "transit": 5.0
+          },
+          "failure_category": null,
+          "error_type": null,
+          "error_message": null,
+          "duration_ms": 0.953
+        },
+        {
+          "candidate": "candidate_gamma",
+          "task_id": "aggregate_by_category",
+          "case_id": "repeated_category",
+          "kind": "standard",
+          "passed": true,
+          "expected": {
+            "food": 11.0
+          },
+          "actual": {
+            "food": 11.0
+          },
+          "failure_category": null,
+          "error_type": null,
+          "error_message": null,
+          "duration_ms": 0.491
+        },
+        {
+          "candidate": "candidate_gamma",
+          "task_id": "aggregate_by_category",
+          "case_id": "empty_records",
+          "kind": "edge",
+          "passed": true,
+          "expected": {},
+          "actual": {},
+          "failure_category": null,
+          "error_type": null,
+          "error_message": null,
+          "duration_ms": 0.35
+        },
+        {
+          "candidate": "candidate_gamma",
+          "task_id": "aggregate_by_category",
+          "case_id": "negative_refund_included",
+          "kind": "edge",
+          "passed": false,
+          "expected": {
+            "food": 15.0
+          },
+          "actual": {
+            "food": 20.0
+          },
+          "failure_category": "OUTPUT_MISMATCH",
+          "error_type": null,
+          "error_message": null,
+          "duration_ms": 0.304
+        },
+        {
+          "candidate": "candidate_gamma",
+          "task_id": "aggregate_by_category",
+          "case_id": "invalid_amount_rejected",
+          "kind": "edge",
+          "passed": true,
+          "expected": {
+            "error": "ValueError"
+          },
+          "actual": null,
+          "failure_category": null,
+          "error_type": "ValueError",
+          "error_message": "amount must be numeric",
+          "duration_ms": 0.311
+        },
+        {
+          "candidate": "candidate_gamma",
+          "task_id": "aggregate_by_category",
+          "case_id": "missing_amount_rejected",
+          "kind": "edge",
+          "passed": true,
+          "expected": {
+            "error": "ValueError"
+          },
+          "actual": null,
+          "failure_category": null,
+          "error_type": "ValueError",
+          "error_message": "category and amount are required",
+          "duration_ms": 0.234
+        }
+      ],
+      "static_checks": [
+        {
+          "name": "valid_python_syntax",
+          "passed": true,
+          "details": "Python source parses successfully",
+          "category": "instruction"
+        },
+        {
+          "name": "required_function",
+          "passed": true,
+          "details": "Function 'aggregate_by_category' is present",
+          "category": "instruction"
+        },
+        {
+          "name": "required_parameters",
+          "passed": true,
+          "details": "All required parameters are present",
+          "category": "instruction"
+        },
+        {
+          "name": "function_docstring",
+          "passed": true,
+          "details": "Function has a docstring",
+          "category": "quality"
+        },
+        {
+          "name": "restricted_imports",
+          "passed": true,
+          "details": "No restricted imports found",
+          "category": "instruction"
+        },
+        {
+          "name": "restricted_calls",
+          "passed": true,
+          "details": "No restricted calls found",
+          "category": "instruction"
+        },
+        {
+          "name": "no_bare_except",
+          "passed": true,
+          "details": "No bare except clauses",
+          "category": "quality"
+        },
+        {
+          "name": "no_mutable_defaults",
+          "passed": true,
+          "details": "No mutable default arguments",
+          "category": "quality"
+        }
+      ]
+    },
+    {
+      "candidate": "candidate_gamma",
+      "task_id": "moving_average",
+      "cases": [
+        {
+          "candidate": "candidate_gamma",
+          "task_id": "moving_average",
+          "case_id": "two_point_window",
+          "kind": "standard",
+          "passed": true,
+          "expected": [
+            15.0,
+            25.0
+          ],
+          "actual": [
+            15.0,
+            25.0
+          ],
+          "failure_category": null,
+          "error_type": null,
+          "error_message": null,
+          "duration_ms": 2.76
+        },
+        {
+          "candidate": "candidate_gamma",
+          "task_id": "moving_average",
+          "case_id": "window_one",
+          "kind": "standard",
+          "passed": true,
+          "expected": [
+            4.0,
+            6.0,
+            8.0
+          ],
+          "actual": [
+            4.0,
+            6.0,
+            8.0
+          ],
+          "failure_category": null,
+          "error_type": null,
+          "error_message": null,
+          "duration_ms": 0.555
+        },
+        {
+          "candidate": "candidate_gamma",
+          "task_id": "moving_average",
+          "case_id": "window_equals_length",
+          "kind": "edge",
+          "passed": true,
+          "expected": [
+            6.0
+          ],
+          "actual": [
+            6.0
+          ],
+          "failure_category": null,
+          "error_type": null,
+          "error_message": null,
+          "duration_ms": 0.271
+        },
+        {
+          "candidate": "candidate_gamma",
+          "task_id": "moving_average",
+          "case_id": "window_larger_than_data",
+          "kind": "edge",
+          "passed": true,
+          "expected": [],
+          "actual": [],
+          "failure_category": null,
+          "error_type": null,
+          "error_message": null,
+          "duration_ms": 2.679
+        },
+        {
+          "candidate": "candidate_gamma",
+          "task_id": "moving_average",
+          "case_id": "zero_window_rejected",
+          "kind": "edge",
+          "passed": false,
+          "expected": {
+            "error": "ValueError"
+          },
+          "actual": [],
+          "failure_category": "EXPECTED_EXCEPTION_MISSING",
+          "error_type": null,
+          "error_message": null,
+          "duration_ms": 0.446
+        },
+        {
+          "candidate": "candidate_gamma",
+          "task_id": "moving_average",
+          "case_id": "negative_window_rejected",
+          "kind": "edge",
+          "passed": false,
+          "expected": {
+            "error": "ValueError"
+          },
+          "actual": [],
+          "failure_category": "EXPECTED_EXCEPTION_MISSING",
+          "error_type": null,
+          "error_message": null,
+          "duration_ms": 1.855
+        }
+      ],
+      "static_checks": [
+        {
+          "name": "valid_python_syntax",
+          "passed": true,
+          "details": "Python source parses successfully",
+          "category": "instruction"
+        },
+        {
+          "name": "required_function",
+          "passed": true,
+          "details": "Function 'moving_average' is present",
+          "category": "instruction"
+        },
+        {
+          "name": "required_parameters",
+          "passed": true,
+          "details": "All required parameters are present",
+          "category": "instruction"
+        },
+        {
+          "name": "function_docstring",
+          "passed": true,
+          "details": "Function has a docstring",
+          "category": "quality"
+        },
+        {
+          "name": "restricted_imports",
+          "passed": true,
+          "details": "No restricted imports found",
+          "category": "instruction"
+        },
+        {
+          "name": "restricted_calls",
+          "passed": true,
+          "details": "No restricted calls found",
+          "category": "instruction"
+        },
+        {
+          "name": "no_bare_except",
+          "passed": true,
+          "details": "No bare except clauses",
+          "category": "quality"
+        },
+        {
+          "name": "no_mutable_defaults",
+          "passed": true,
+          "details": "No mutable default arguments",
+          "category": "quality"
+        }
+      ]
+    }
+  ],
+  "interpretation_note": "Reasoning quality and explanation alignment require human review; they are not inferred from code execution. Human review scores, when supplied, are shown separately and excluded from overall_score."
+}

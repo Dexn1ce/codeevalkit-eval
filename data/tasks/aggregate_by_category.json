@@ -1,0 +1,53 @@
+{
+  "task_id": "aggregate_by_category",
+  "title": "Transaction aggregation by category",
+  "prompt": "Implement aggregate_by_category(records). Each record contains category and amount. Return a dictionary mapping each category to the sum of its amounts. Negative values represent refunds and must be included. Empty input returns an empty dictionary. Missing or non-numeric amounts must raise ValueError.",
+  "function_name": "aggregate_by_category",
+  "required_parameters": ["records"],
+  "forbidden_imports": ["pandas", "numpy"],
+  "forbidden_calls": ["eval", "exec"],
+  "cases": [
+    {
+      "case_id": "multiple_categories",
+      "kind": "standard",
+      "description": "Aggregate amounts across two categories.",
+      "args": {"records": [{"category": "food", "amount": 12}, {"category": "transit", "amount": 5}]},
+      "expected": {"food": 12.0, "transit": 5.0}
+    },
+    {
+      "case_id": "repeated_category",
+      "kind": "standard",
+      "description": "Sum multiple records belonging to one category.",
+      "args": {"records": [{"category": "food", "amount": 7.5}, {"category": "food", "amount": 2.5}, {"category": "food", "amount": 1}]},
+      "expected": {"food": 11.0}
+    },
+    {
+      "case_id": "empty_records",
+      "kind": "edge",
+      "description": "Empty input returns an empty dictionary.",
+      "args": {"records": []},
+      "expected": {}
+    },
+    {
+      "case_id": "negative_refund_included",
+      "kind": "edge",
+      "description": "A refund reduces the category total.",
+      "args": {"records": [{"category": "food", "amount": 20}, {"category": "food", "amount": -5}]},
+      "expected": {"food": 15.0}
+    },
+    {
+      "case_id": "invalid_amount_rejected",
+      "kind": "edge",
+      "description": "A non-numeric amount raises ValueError.",
+      "args": {"records": [{"category": "food", "amount": "twelve"}]},
+      "expected_error": "ValueError"
+    },
+    {
+      "case_id": "missing_amount_rejected",
+      "kind": "edge",
+      "description": "A missing amount raises ValueError.",
+      "args": {"records": [{"category": "food"}]},
+      "expected_error": "ValueError"
+    }
+  ]
+}

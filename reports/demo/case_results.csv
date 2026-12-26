@@ -1,0 +1,37 @@
+candidate,task_id,case_id,kind,passed,expected,actual,failure_category,error_type,error_message,duration_ms
+candidate_alpha,aggregate_by_category,multiple_categories,standard,True,"{""food"": 12.0, ""transit"": 5.0}","{""food"": 12.0, ""transit"": 5.0}",,,,0.664
+candidate_alpha,aggregate_by_category,repeated_category,standard,True,"{""food"": 11.0}","{""food"": 11.0}",,,,0.355
+candidate_alpha,aggregate_by_category,empty_records,edge,True,{},{},,,,0.365
+candidate_alpha,aggregate_by_category,negative_refund_included,edge,True,"{""food"": 15.0}","{""food"": 15.0}",,,,0.354
+candidate_alpha,aggregate_by_category,invalid_amount_rejected,edge,True,"{""error"": ""ValueError""}",null,,ValueError,amount must be numeric,0.51
+candidate_alpha,aggregate_by_category,missing_amount_rejected,edge,True,"{""error"": ""ValueError""}",null,,ValueError,each record requires category and amount,0.376
+candidate_alpha,moving_average,two_point_window,standard,True,"[15.0, 25.0]","[15.0, 25.0]",,,,1.115
+candidate_alpha,moving_average,window_one,standard,True,"[4.0, 6.0, 8.0]","[4.0, 6.0, 8.0]",,,,0.481
+candidate_alpha,moving_average,window_equals_length,edge,True,[6.0],[6.0],,,,0.735
+candidate_alpha,moving_average,window_larger_than_data,edge,True,[],[],,,,0.56
+candidate_alpha,moving_average,zero_window_rejected,edge,True,"{""error"": ""ValueError""}",null,,ValueError,window must be a positive integer,0.287
+candidate_alpha,moving_average,negative_window_rejected,edge,True,"{""error"": ""ValueError""}",null,,ValueError,window must be a positive integer,0.334
+candidate_beta,aggregate_by_category,multiple_categories,standard,True,"{""food"": 12.0, ""transit"": 5.0}","{""food"": 12.0, ""transit"": 5.0}",,,,0.436
+candidate_beta,aggregate_by_category,repeated_category,standard,True,"{""food"": 11.0}","{""food"": 11.0}",,,,0.272
+candidate_beta,aggregate_by_category,empty_records,edge,True,{},{},,,,0.28
+candidate_beta,aggregate_by_category,negative_refund_included,edge,False,"{""food"": 15.0}","{""food"": 20.0}",OUTPUT_MISMATCH,,,0.205
+candidate_beta,aggregate_by_category,invalid_amount_rejected,edge,False,"{""error"": ""ValueError""}",null,UNEXPECTED_EXCEPTION,TypeError,'>' not supported between instances of 'str' and 'int',2.38
+candidate_beta,aggregate_by_category,missing_amount_rejected,edge,False,"{""error"": ""ValueError""}",null,UNEXPECTED_EXCEPTION,TypeError,'>' not supported between instances of 'NoneType' and 'int',0.284
+candidate_beta,moving_average,two_point_window,standard,False,"[15.0, 25.0]",[15.0],OUTPUT_MISMATCH,,,0.359
+candidate_beta,moving_average,window_one,standard,False,"[4.0, 6.0, 8.0]","[4.0, 6.0]",OUTPUT_MISMATCH,,,0.304
+candidate_beta,moving_average,window_equals_length,edge,False,[6.0],[],OUTPUT_MISMATCH,,,0.23
+candidate_beta,moving_average,window_larger_than_data,edge,True,[],[],,,,0.209
+candidate_beta,moving_average,zero_window_rejected,edge,True,"{""error"": ""ValueError""}",null,,ValueError,window must be positive,0.792
+candidate_beta,moving_average,negative_window_rejected,edge,True,"{""error"": ""ValueError""}",null,,ValueError,window must be positive,0.242
+candidate_gamma,aggregate_by_category,multiple_categories,standard,True,"{""food"": 12.0, ""transit"": 5.0}","{""food"": 12.0, ""transit"": 5.0}",,,,0.953
+candidate_gamma,aggregate_by_category,repeated_category,standard,True,"{""food"": 11.0}","{""food"": 11.0}",,,,0.491
+candidate_gamma,aggregate_by_category,empty_records,edge,True,{},{},,,,0.35
+candidate_gamma,aggregate_by_category,negative_refund_included,edge,False,"{""food"": 15.0}","{""food"": 20.0}",OUTPUT_MISMATCH,,,0.304
+candidate_gamma,aggregate_by_category,invalid_amount_rejected,edge,True,"{""error"": ""ValueError""}",null,,ValueError,amount must be numeric,0.311
+candidate_gamma,aggregate_by_category,missing_amount_rejected,edge,True,"{""error"": ""ValueError""}",null,,ValueError,category and amount are required,0.234
+candidate_gamma,moving_average,two_point_window,standard,True,"[15.0, 25.0]","[15.0, 25.0]",,,,2.76
+candidate_gamma,moving_average,window_one,standard,True,"[4.0, 6.0, 8.0]","[4.0, 6.0, 8.0]",,,,0.555
+candidate_gamma,moving_average,window_equals_length,edge,True,[6.0],[6.0],,,,0.271
+candidate_gamma,moving_average,window_larger_than_data,edge,True,[],[],,,,2.679
+candidate_gamma,moving_average,zero_window_rejected,edge,False,"{""error"": ""ValueError""}",[],EXPECTED_EXCEPTION_MISSING,,,0.446
+candidate_gamma,moving_average,negative_window_rejected,edge,False,"{""error"": ""ValueError""}",[],EXPECTED_EXCEPTION_MISSING,,,1.855
